@@ -141,6 +141,11 @@ h2 {
   border-radius: 12px;
 }
 
+/* Space between one app's store badge and the next app's card. */
+.stores + .app {
+  margin-top: 28px;
+}
+
 .store img {
   display: block;
   width: 217px;
