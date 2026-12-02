@@ -337,9 +337,9 @@ h3,
   animation: rise 9s ease-in-out infinite;
 }
 
-.b1 { width: 70px; height: 70px; right: 30%; top: 58%; }
-.b2 { width: 40px; height: 40px; right: 8%; top: 18%; animation-delay: -3s; }
-.b3 { width: 28px; height: 28px; right: 42%; top: 22%; animation-delay: -5s; }
+.b1 { width: 70px; height: 70px; right: 16%; top: 60%; }
+.b2 { width: 40px; height: 40px; right: 17%; top: 10%; animation-delay: -3s; }
+.b3 { width: 28px; height: 28px; right: 44%; top: 66%; animation-delay: -5s; }
 .b4 { width: 52px; height: 52px; right: 4%; top: 64%; animation-delay: -7s; }
 
 .balloon {
@@ -349,13 +349,13 @@ h3,
   transform-origin: 50% 100%;
 }
 
-.bl1 { right: 20%; top: 10%; }
-.bl2 { right: 13%; top: 24%; width: 44px; animation-delay: -2s; }
+.bl1 { right: 8%; top: 7%; }
+.bl2 { right: 3%; top: 24%; width: 44px; animation-delay: -2s; }
 
 .note-card {
   position: absolute;
-  right: 34%;
-  top: 38%;
+  right: 22%;
+  top: 32%;
   width: 58px;
   height: 58px;
   padding: 9px;
@@ -375,6 +375,51 @@ h3,
   animation: bob 4s ease-in-out infinite;
 }
 
+.die {
+  position: absolute;
+  right: 40%;
+  top: 36%;
+  width: 46px;
+  rotate: 12deg;
+  animation: bob 6s ease-in-out infinite;
+}
+
+.piece {
+  position: absolute;
+  right: 31%;
+  top: 58%;
+  width: 66px;
+  rotate: -14deg;
+  animation: bob 7s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.grid-card {
+  position: absolute;
+  right: 31%;
+  top: 8%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 88px;
+  padding: 7px;
+  border-radius: 12px;
+  background: #fff;
+  border: 3px solid #3d2c1e;
+  rotate: 8deg;
+  font: 600 16px/1 'Fredoka', system-ui, sans-serif;
+  color: #3d2c1e;
+  animation: bob 8s ease-in-out infinite;
+}
+
+.grid-card b {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #f3ead9;
+}
+
 @keyframes rise {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-22px); }
@@ -391,12 +436,12 @@ h3,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble, .balloon, .note-card, .owl { animation: none; }
+  .bubble, .balloon, .note-card, .owl, .die, .piece, .grid-card { animation: none; }
 }
 
 @media (max-width: 720px) {
   .owl { width: 120px; right: 4%; bottom: 48px; }
-  .note-card, .b1, .b2, .b3, .bl2 { display: none; }
+  .note-card, .b1, .b2, .b3, .bl2, .die, .piece, .grid-card { display: none; }
   .bl1 { right: 6%; top: 6%; }
   .hero-copy { padding-top: 16px; max-width: 100%; }
   .hero { padding-bottom: 130px; }
@@ -410,18 +455,50 @@ h3,
 
 .tiles {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 24px;
+  margin-bottom: 40px;
 }
 
-@media (min-width: 720px) {
-  .tiles {
-    grid-template-columns: 1fr 1fr;
-  }
+.section-title {
+  margin-bottom: 4px;
+}
 
-  .tile-art {
-    height: 240px;
-  }
+.section-lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+/* Placeholder tile for games that are on the way. */
+.tile.soon {
+  --app: #a08c74;
+  background: transparent;
+  border: 3px dashed var(--line);
+  box-shadow: none;
+}
+
+.tile.soon:hover {
+  transform: none;
+}
+
+.soon-art {
+  display: grid;
+  place-items: center;
+  height: 210px;
+}
+
+.grid-card.big {
+  position: static;
+  width: 120px;
+  gap: 5px;
+  padding: 10px;
+  font-size: 22px;
+  animation: none;
+  rotate: -4deg;
+}
+
+.tile.soon .tile-body {
+  padding-top: 8px;
 }
 
 .tile {
